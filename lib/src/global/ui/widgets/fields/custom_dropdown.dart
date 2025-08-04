@@ -22,7 +22,7 @@ class CustomDropdown<T> extends StatelessWidget {
     required this.onChanged,
     this.value,
     this.label = "",
-    this.iconColor = AppColors.white,
+    this.iconColor = AppColors.primaryColor,
     this.fontSize = 16,
     this.fontWeight = FontWeight.w300,
     this.hasBottomPadding = true,
@@ -45,12 +45,14 @@ class CustomDropdown<T> extends StatelessWidget {
           if (label.isNotEmpty) Ui.boxHeight(4),
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(48),
+              borderRadius: BorderRadius.circular(0),
               border: Border.all(color: borderColor),
             ),
             child: DropdownButtonFormField<T>(
               value: value,
+            itemHeight: 48,
               isExpanded: true,
+              
               icon: Padding(
                 padding: const EdgeInsets.only(right: 8.0),
                 child: AppIcon(Icons.keyboard_arrow_down_rounded,
@@ -63,8 +65,9 @@ class CustomDropdown<T> extends StatelessWidget {
                 focusedBorder: InputBorder.none,
                 border: InputBorder.none,
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
+                    EdgeInsets.symmetric(vertical: 0.0, horizontal: 16),
                 hintText: hint,
+                
                 hintStyle: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.w400,
@@ -76,6 +79,8 @@ class CustomDropdown<T> extends StatelessWidget {
                 fontWeight: fontWeight,
                 color: AppColors.textColor,
               ),
+              
+              isDense: true,
               dropdownColor: AppColors.containerColor,
               items: isEnabled ? items : [],
               onChanged: isEnabled ? onChanged : null,

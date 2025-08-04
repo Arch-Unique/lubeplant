@@ -98,7 +98,7 @@ class _AppButtonState extends State<AppButton> {
       shape: widget.isCircle
           ? const CircleBorder()
           : RoundedRectangleBorder(
-              borderRadius: Ui.circularRadius(48),
+              borderRadius: Ui.circularRadius(0),
               side: widget.hasBorder
                   ? BorderSide(color: widget.borderColor)
                   : BorderSide.none,
@@ -128,7 +128,7 @@ class _AppButtonState extends State<AppButton> {
             )
           : Container(
               padding: const EdgeInsets.symmetric(
-                vertical: 16,
+                vertical: 8,
               ),
               width: widget.isWide
                   ? double.maxFinite

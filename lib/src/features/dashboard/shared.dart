@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
+import 'package:lubeplant/src/features/dashboard/views/inventory/inbound_table.dart';
+import 'package:lubeplant/src/features/dashboard/views/settings/settings_views.dart';
 import 'package:lubeplant/src/global/ui/ui_barrel.dart';
 import 'package:lubeplant/src/global/ui/widgets/others/containers.dart';
 import 'package:lubeplant/src/src_barrel.dart';
@@ -52,13 +54,15 @@ class NavBarTemplate extends StatelessWidget {
                       child: Center(
                           child: AppText.thin(e.title,
                               fontSize: 14,
+                              alignment: TextAlign.center,
                               color: curMode.value != i
                                   ? AppColors.primaryColor
                                   : AppColors.white)),
                     );
                   });
                 })),
-              )
+              ),
+              Expanded(child: ProductCodingSetup())
             ],
           ))
         ],
@@ -94,5 +98,25 @@ class AppHeader extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class AppForm extends StatelessWidget {
+  const AppForm({required this.controller, required this.child, super.key});
+  final Widget child;
+  final AppFormController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(key: controller.formKey, child: child);
+  }
+}
+
+class AppFormController {
+  final formKey = GlobalKey<FormState>();
+  final tecs = List.generate(40, (i) => TextEditingController());
+
+  bool validate() {
+    return formKey.currentState!.validate();
   }
 }

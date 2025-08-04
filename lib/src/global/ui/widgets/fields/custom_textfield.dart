@@ -27,7 +27,7 @@ class CustomTextField extends StatelessWidget {
       this.fw = FontWeight.w300,
       this.col = AppColors.textColor,
       this.iconColor = AppColors.primaryColor,
-      this.fillcolor = AppColors.transparent,
+      this.fillcolor = AppColors.white,
       this.tia = TextInputAction.next,
       this.oldPass,
       this.onTap,
@@ -65,6 +65,7 @@ class CustomTextField extends StatelessWidget {
               readOnly: readOnly,
               textAlign: textAlign,
               autofocus: autofocus,
+              scrollPadding: EdgeInsets.all(0),
               onChanged: (s) async {
                 // if (s.isNotEmpty) {
                 //   setState(() {
@@ -109,7 +110,7 @@ class CustomTextField extends StatelessWidget {
                   varl == FPL.multi ? TextAlignVertical.top : null,
               decoration: InputDecoration(
                 fillColor: fillcolor,
-                filled: false,
+                filled: true,
                 enabledBorder: customBorder(
                     color: borderCol),
                 focusedBorder: customBorder(color: borderCol),
@@ -122,7 +123,7 @@ class CustomTextField extends StatelessWidget {
                 suffixIconConstraints: suffix != null
                     ? BoxConstraints(minWidth: 24, minHeight: 24)
                     : null,
-                isDense: suffix != null,
+                isDense: true,
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
                 suffixIcon: suffix != null
@@ -148,7 +149,7 @@ class CustomTextField extends StatelessWidget {
                                     // hasTouched
                                     //     ? AppColors.textColor
                                     //     :
-                                    AppColors.white))
+                                    iconColor))
                         : null,
                 hintText: hint,
                 
@@ -191,7 +192,7 @@ class CustomTextField extends StatelessWidget {
 
     return OutlineInputBorder(
       borderSide: BorderSide(color: color),
-      borderRadius: BorderRadius.circular(48),
+      borderRadius: BorderRadius.circular(0),
       gapPadding: 8,
     );
     // return InputBorder.none;
